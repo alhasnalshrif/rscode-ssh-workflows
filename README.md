@@ -4,7 +4,9 @@ SSH Workflows lets you browse and edit a remote folder in RSCode over SFTP, and 
 
 ## Install
 
-Download the VSIX from [GitHub Releases](https://github.com/alhasnalshrif/rscode-ssh-workflows/releases). In RSCode, open the command palette and run **Extensions: Install from VSIX…**. Then click **SSH** in the status bar and choose **Connect to host**.
+Install [SSH Workflows from Open VSX](https://open-vsx.org/extension/alhasnalshrif/ssh-workflows), or search for `alhasnalshrif.ssh-workflows` in RSCode’s Extensions view. Then click **SSH** in the status bar and choose **Connect to host**.
+
+You can also download the VSIX from [GitHub Releases](https://github.com/alhasnalshrif/rscode-ssh-workflows/releases) and run **Extensions: Install from VSIX…** from the command palette.
 
 ## Usage
 
