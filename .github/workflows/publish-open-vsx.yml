@@ -1,0 +1,41 @@
+name: Publish SSH Workflows to Open VSX
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: open-vsx-ssh-workflows
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download and verify the released VSIX
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.3.0 --repo "$GITHUB_REPOSITORY" --pattern ssh-workflows-0.3.0.vsix
+          echo 'cd4726e8761a566377d56b0722f24e1af05d52f4be0c2221789b3c939cdf4088  ssh-workflows-0.3.0.vsix' | sha256sum --check
+
+      - name: Publish the preview
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          if [ -z "$OVSX_PAT" ]; then
+            echo "::error::Add the OVSX_PAT repository secret before publishing."
+            exit 1
+          fi
+
+          status="$(curl --silent --show-error --max-time 30 --output /dev/null --write-out '%{http_code}' https://open-vsx.org/api/alhasnalshrif)"
+          case "$status" in
+            404) npx --yes ovsx@1.5.0 create-namespace alhasnalshrif ;;
+            200) ;;
+            *) echo "::error::Open VSX namespace lookup returned HTTP $status."; exit 1 ;;
+          esac
+
+          npx --yes ovsx@1.5.0 publish ssh-workflows-0.3.0.vsix --pre-release --skip-duplicate
