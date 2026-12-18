@@ -7,3 +7,6 @@ node_modules/**/examples/**
 node_modules/**/.github/**
 run-tests.py
 .gitignore
+
+tests/**
+.github/**

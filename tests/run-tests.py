@@ -58,7 +58,7 @@ Subsystem sftp internal-sftp
                 env = dict(os.environ, SSH_WORKFLOWS_TEST_DIR=location,
                            SSH_WORKFLOWS_TEST_PORT=str(port))
                 for test in ('test-local.js', 'test-integration.js'):
-                    subprocess.run(['node', test], check=True, env=env, timeout=45)
+                    subprocess.run(['node', str(Path(__file__).parent / test)], check=True, env=env, timeout=45)
             finally:
                 if process.poll() is None:
                     process.terminate()

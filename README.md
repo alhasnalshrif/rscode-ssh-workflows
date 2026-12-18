@@ -1,6 +1,6 @@
 # SSH Workflows for RSCode
 
-SSH Workflows lets you browse and edit a remote folder in RSCode over SFTP, and open an SSH terminal in the same project. Version 0.3.0 is an experimental release.
+SSH Workflows lets you browse and edit a remote folder in RSCode over SFTP, and open an SSH terminal in the same project. This is an experimental release.
 
 ## Install
 

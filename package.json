@@ -2,7 +2,7 @@
   "name": "ssh-workflows",
   "displayName": "SSH Workflows",
   "publisher": "alhasnalshrif",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -27,7 +27,7 @@
       },
       {
         "command": "sshworkflows.browse",
-        "title": "SSH Workflows: Open Remote Folder\u2026"
+        "title": "SSH Workflows: Open Remote Folder…"
       },
       {
         "command": "sshworkflows.reconnect",
@@ -117,7 +117,7 @@
           "type": "boolean",
           "default": false,
           "scope": "machine",
-          "description": "Block edits, creation, rename and deletion through Explorer. The SSH terminal uses the account\u2019s normal permissions."
+          "description": "Block edits, creation, rename and deletion through Explorer. The SSH terminal uses the account’s normal permissions."
         }
       }
     },
@@ -137,7 +137,7 @@
     "virtualWorkspaces": true
   },
   "scripts": {
-    "test": "python3 run-tests.py"
+    "test": "python3 tests/run-tests.py"
   },
   "license": "MIT",
   "description": "Browse and edit remote folders and open SSH terminals in RSCode.",
