@@ -1,0 +1,6 @@
+/node_modules/
+/extension.pre-safety.js
+/test-jump-server.js
+*.vsix
+__pycache__/
+.DS_Store

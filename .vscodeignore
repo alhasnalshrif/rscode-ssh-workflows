@@ -1,0 +1,9 @@
+test-*.js
+extension.pre-safety.js
+*.vsix
+__pycache__/**
+node_modules/**/test/**
+node_modules/**/examples/**
+node_modules/**/.github/**
+run-tests.py
+.gitignore

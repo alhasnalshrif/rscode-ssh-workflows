@@ -1,0 +1,155 @@
+{
+  "name": "ssh-workflows",
+  "displayName": "SSH Workflows",
+  "publisher": "alhasnalshrif",
+  "version": "0.3.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onFileSystem:ssh-workflows"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "sshworkflows.connect",
+        "title": "SSH Workflows: Connect"
+      },
+      {
+        "command": "sshworkflows.terminal",
+        "title": "SSH Workflows: Open Terminal"
+      },
+      {
+        "command": "sshworkflows.disconnect",
+        "title": "SSH Workflows: Disconnect"
+      },
+      {
+        "command": "sshworkflows.browse",
+        "title": "SSH Workflows: Open Remote Folder\u2026"
+      },
+      {
+        "command": "sshworkflows.reconnect",
+        "title": "SSH Workflows: Reconnect Last Project"
+      },
+      {
+        "command": "sshworkflows.projects",
+        "title": "SSH Workflows: Saved Projects"
+      },
+      {
+        "command": "sshworkflows.compare",
+        "title": "SSH Workflows: Compare File with Server"
+      },
+      {
+        "command": "sshworkflows.copyPath",
+        "title": "SSH Workflows: Copy Remote Path"
+      },
+      {
+        "command": "sshworkflows.keys",
+        "title": "SSH Workflows: Manage Trusted Fingerprints"
+      }
+    ],
+    "menus": {
+      "menubar/file": [
+        {
+          "command": "sshworkflows.browse",
+          "group": "1_open@8"
+        }
+      ],
+      "explorer/title": [
+        {
+          "command": "sshworkflows.browse",
+          "group": "navigation@10",
+          "when": "true"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "sshworkflows.copyPath",
+          "when": "resourceScheme == ssh-workflows",
+          "group": "navigation@9"
+        },
+        {
+          "command": "sshworkflows.terminal",
+          "when": "resourceScheme == ssh-workflows",
+          "group": "navigation@10"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SSH Workflows",
+      "properties": {
+        "sshWorkflows.autoTerminal": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open an SSH terminal after connecting."
+        },
+        "sshWorkflows.backupBeforeSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Create a timestamped server-side copy before saving. Backups are not removed automatically."
+        },
+        "sshWorkflows.showHidden": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show hidden directories in the remote folder picker."
+        },
+        "sshWorkflows.pollSeconds": {
+          "type": "number",
+          "default": 15,
+          "minimum": 5,
+          "description": "Seconds between remote folder refresh checks."
+        },
+        "sshWorkflows.connectTimeout": {
+          "type": "number",
+          "default": 120,
+          "minimum": 10,
+          "description": "Seconds allowed for connection and authentication."
+        },
+        "sshWorkflows.hostOverrides": {
+          "type": "object",
+          "default": {},
+          "description": "Per SSH alias overrides for autoTerminal, backupBeforeSave, showHidden and connectTimeout.",
+          "scope": "machine"
+        },
+        "sshWorkflows.readOnly": {
+          "type": "boolean",
+          "default": false,
+          "scope": "machine",
+          "description": "Block edits, creation, rename and deletion through Explorer. The SSH terminal uses the account\u2019s normal permissions."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "sshworkflows.browse",
+        "key": "ctrl+alt+o",
+        "mac": "cmd+alt+o",
+        "when": "!terminalFocus"
+      }
+    ]
+  },
+  "dependencies": {
+    "ssh2": "1.17.0"
+  },
+  "capabilities": {
+    "virtualWorkspaces": true
+  },
+  "scripts": {
+    "test": "python3 run-tests.py"
+  },
+  "license": "MIT",
+  "description": "Browse and edit remote folders and open SSH terminals in RSCode.",
+  "categories": [
+    "Other"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alhasnalshrif/rscode-ssh-workflows.git"
+  },
+  "homepage": "https://github.com/alhasnalshrif/rscode-ssh-workflows",
+  "bugs": {
+    "url": "https://github.com/alhasnalshrif/rscode-ssh-workflows/issues"
+  }
+}
