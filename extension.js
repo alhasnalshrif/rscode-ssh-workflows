@@ -17,7 +17,7 @@ const activeSaves = new Set();
 let suspended = false;
 const remoteFolder = () => vscode.workspace.workspaceFolders?.find(folder => folder.uri.scheme === 'ssh-workflows');
 const shellQuote = value => "'" + value.replaceAll("'", "'\\''") + "'";
-const commitScript = fs.readFileSync(path.join(__dirname, 'commit-save.py'));
+const { remoteBytes, remoteHash, commitSave } = require('./src/remote-save');
 const { pipeline } = require('stream/promises');
 const terminals = new Map();
 const watchEntries = new Map();
@@ -27,36 +27,6 @@ const hashOf = b => crypto.createHash('sha256').update(b).digest('hex');
 const settings = () => vscode.workspace.getConfiguration?.('sshWorkflows');
 const setting = (key, fallback, host) => {const overrides=settings()?.get('hostOverrides',{});return (host&&overrides?.[host]?.[key]) ?? settings()?.get(key, fallback) ?? fallback;};
 function setStatus(label, tooltip) { if(status){status.text=label;status.tooltip=tooltip||'SSH Workflows';} }
-async function remoteBytes(sftp, file, limit = 16 * 1024 * 1024) {
- const chunks = [];
- let size = 0;
- for await (const chunk of sftp.createReadStream(file)) {
-  size += chunk.length;
-  if (size > limit) throw Error('File exceeds the 16 MiB editor limit.');
-  chunks.push(chunk);
- }
- return Buffer.concat(chunks);
-}
-async function remoteHash(sftp, file) {
- const hash = crypto.createHash('sha256');
- for await (const chunk of sftp.createReadStream(file)) hash.update(chunk);
- return hash.digest('hex');
-}
-async function commitSave(client, args) {
- const command = ['python3', '-I', '-', ...args.map(shellQuote)].join(' ');
- const channel = await call(client, 'exec', command);
- return new Promise((resolve, reject) => {
-  let error = '';
-  channel.stderr.on('data', chunk => { if(error.length < 4096) error += chunk; });
-  channel.resume();
-  channel.once('error', reject);
-  channel.once('close', code => {
-   if(code === 0) resolve();
-   else reject(Error(error.trim() || 'Could not confirm whether the server committed the save.'));
-  });
-  channel.end(commitScript);
- });
-}
 function assertWritable(uri) {
  if (setting('readOnly', false, uri.authority)) throw vscode.FileSystemError.NoPermissions(uri);
 }
